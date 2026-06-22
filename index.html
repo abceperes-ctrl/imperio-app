@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 IMPERIO BUSINESS OS V2</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="lock-screen" class="lock-screen">
+
+<h2>👑 IMPERIO BUSINESS OS</h2>
+
+<p>Acceso Privado</p>
+
+<input
+id="pin-input"
+type="password"
+maxlength="6"
+placeholder="PIN">
+
+<button
+class="btn"
+onclick="login()">
+Entrar
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none" class="container">
+
+<header>
+
+<h1>👑 IMPERIO BUSINESS OS</h1>
+<div class="box" id="commandCenter">
+
+<h2>👑 COMMAND CENTER</h2>
+<div class="box">
+
+<h3>💎 Imperio Coins</h3>
+
+<h2 id="coins">0</h2>
+
+</div>
+
+<div class="box">
+
+<h3>🏆 Logros</h3>
+
+<div id="achievementList"></div>
+
+</div>
+
+<div class="box">
+
+<h3>🤖 Mentor Imperio</h3>
+
+<div id="mentorMessage"></div>
+
+</div>
+
+<div class="box">
+
+<h3>📊 Estadísticas</h3>
+
+<div id="stats"></div>
+
+</div>
+<div id="ccNivel"></div>
+<div id="ccXP"></div>
+<div id="ccHabitos"></div>
+<div id="ccSeguimientos"></div>
+<div id="ccClientes"></div>
+<div id="ccMeta"></div>
+<div id="ccPrioridad"></div>
+
+</div>
+<p>
+Disciplina • Barbería • Productividad
+</p>
+
+</header>
+
+<!-- DASHBOARD -->
+<input id="clientDate" type="date">
+<div class="dashboard">
+<div class="box">
+
+<h3>🎯 Misión Principal del Día</h3>
+
+<input id="mainMissionInput" placeholder="Ej: Conseguir 3 clientes nuevos">
+
+<button class="btn" onclick="saveMainMission()">
+Guardar Misión
+</button>
+
+<div id="mainMissionView"></div>
+
+<button class="btn" onclick="completeMission()">
+✅ Completar Misión
+</button>
+
+</div>
+
+<div class="box">
+
+<h3>💰 Meta de Dinero Diaria</h3>
+
+<input id="goalMoney" type="number" placeholder="Meta RD$">
+
+<input id="todayMoney" type="number" placeholder="Dinero generado hoy">
+
+<button class="btn" onclick="saveMoneyGoal()">
+Guardar
+</button>
+
+<div id="moneyProgress"></div>
+
+</div>
+<div class="dash-card">
+<h3>⚔️ XP</h3>
+<p id="xpDashboard">0</p>
+</div>
+
+<div class="dash-card">
+<h3>🏆 Rango</h3>
+<p id="rank">Recluta</p>
+</div>
+
+<div class="dash-card">
+<h3>🎯 Pendientes</h3>
+<p id="pendingTasks">0</p>
+</div>
+
+<div class="dash-card">
+<h3>📌 Seguimientos</h3>
+<p id="pendingFollowups">0</p>
+</div>
+
+</div>
+
+<!-- VERSO -->
+
+<div class="box">
+
+<h3>📖 Verso del Día</h3>
+
+<p id="verse"></p>
+
+</div>
+
+<!-- MOTIVACION -->
+
+<div class="box">
+
+<h3>🔥 Motivación</h3>
+
+<p id="motivation"></p>
+
+</div>
+
+<!-- HABITOS -->
+
+<div class="box">
+
+<h3>🎯 Hábitos Diarios</h3>
+
+<div id="habitList"></div>
+
+</div>
+
+<!-- TAREAS HOY -->
+
+<div class="box">
+
+<h3>📅 Tareas de Hoy</h3>
+
+<input
+id="todayInput"
+placeholder="Nueva tarea">
+
+<button
+class="btn"
+onclick="addTodayTask()">
+Agregar
+</button>
+
+<div id="todayList"></div>
+
+</div>
+
+<!-- TAREAS MAÑANA -->
+
+<div class="box">
+
+<h3>📅 Tareas de Mañana</h3>
+
+<input
+id="tomorrowInput"
+placeholder="Nueva tarea">
+
+<button
+class="btn"
+onclick="addTomorrowTask()">
+Agregar
+</button>
+
+<div id="tomorrowList"></div>
+
+</div>
+
+<!-- RECORDATORIOS -->
+
+<div class="box">
+
+<h3>⏰ Recordatorios</h3>
+
+<input
+id="reminderInput"
+placeholder="Ej: Reunión 15:00">
+
+<button
+class="btn"
+onclick="addReminder()">
+Crear Recordatorio
+</button>
+
+<div id="reminderList"></div>
+
+</div>
+
+<!-- SEGUIMIENTOS -->
+
+<div class="box">
+
+<h3>📌 Seguimientos</h3>
+
+<input
+id="followInput"
+placeholder="Ej: Llamar cliente">
+
+<select id="priority">
+
+<option>Alta</option>
+<option>Media</option>
+<option>Baja</option>
+
+</select>
+
+<button
+class="btn"
+onclick="addFollowup()">
+Agregar Seguimiento
+</button>
+
+<div id="followupList"></div>
+
+</div>
+
+<!-- BARBERIA -->
+
+<div class="box">
+
+<h3>💈 Imperio Barber Shop</h3>
+<div class="box">
+
+<h3>⚠️ Clientes para Contactar</h3>
+
+<div id="contactToday"></div>
+
+</div>
+<input
+id="clientName"
+placeholder="Nombre">
+
+<input
+id="clientPhone"
+placeholder="Teléfono">
+
+<button
+class="btn"
+onclick="addClient()">
+Guardar Cliente
+</button>
+
+<div id="clientList"></div>
+
+</div>
+
+<!-- RECORDATORIOS PERSONALES -->
+
+<div class="box">
+
+<h3>🧠 Mi Recordatorio Personal</h3>
+
+<textarea
+id="personalNote"
+placeholder="Escribe aquí lo que no puedes olvidar..."></textarea>
+
+<button
+class="btn"
+onclick="savePersonalNote()">
+Guardar
+</button>
+
+</div>
+
+<!-- IA -->
+
+<div class="box">
+
+<h3>🤖 Mentor Imperio</h3>
+
+<input
+id="iaInput"
+placeholder="Pregunta algo">
+
+<button
+class="btn"
+onclick="askAI()">
+Preguntar
+</button>
+
+<p id="iaResponse"></p>
+
+</div>
+
+<!-- AJUSTES -->
+
+<div class="box">
+
+<h3>⚙️ Ajustes</h3>
+
+<input
+id="newPin"
+placeholder="Nuevo PIN">
+
+<button
+class="btn"
+onclick="changePin()">
+Cambiar PIN
+</button>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
